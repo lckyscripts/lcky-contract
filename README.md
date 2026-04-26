@@ -8,10 +8,9 @@ Designed to enhance Roleplay (RP) by allowing any player to post job listings, t
 
 ## 🌟 Features
 
-* **Framework Agnostic:** Seamlessly supports `qbx_core`, `qb-core`, and `es_extended` via an easily expandable Bridge system.
+* **Framework Agnostic:** Supports `qbx_core`, `qb-core`, and `es_extended` via an easily expandable Bridge system.
 * **Target Support:** Compatible with both `ox_target` and `qb-target`.
-* **Universal Access:** No job restrictions! Any player can walk up to the NPC and post a job for their business or daily tasks.
-* **Beautiful UI:** Exclusively uses `ox_lib` (Input Dialogs, Context Menus, and Alerts) for a modern, native-feeling user experience.
+* **UI:** Exclusively uses `ox_lib` (Input Dialogs, Context Menus, and Alerts) for a modern, native-feeling user experience.
 * **Smart Database Optimization:** 
   * Expired job listings are filtered out dynamically and will never be shown to players.
   * A background loop automatically cleans up expired rows in the database every 1 hour, ensuring your SQL tables never get bloated.
