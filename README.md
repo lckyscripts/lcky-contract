@@ -8,9 +8,10 @@ Designed to enhance Roleplay (RP) by allowing any player to post job listings, t
 
 ## 🌟 Features
 
-* **Framework Agnostic:** Supports `qbx_core`, `qb-core`, and `es_extended` via an easily expandable Bridge system.
+* **Framework Agnostic:** Seamlessly supports `qbx_core`, `qb-core`, and `es_extended` via an easily expandable Bridge system.
 * **Target Support:** Compatible with both `ox_target` and `qb-target`.
-* **UI:** Exclusively uses `ox_lib` (Input Dialogs, Context Menus, and Alerts) for a modern, native-feeling user experience.
+* **Universal Access:** No job restrictions! Any player can walk up to the NPC and post a job for their business or daily tasks.
+* **Clean NUI Panel:** Ships with its own web UI (`web/`), written in **Vue 3** and built with **Vite**: compact card grid with search and salary-type filters, a detail popup whose contact number is revealed on click, create/update and confirm popups, and notifications at the top of the panel. No `ox_lib` menus or dialogs are used anymore; `ox_lib` is only kept for points, callbacks, locale and clipboard.
 * **Smart Database Optimization:** 
   * Expired job listings are filtered out dynamically and will never be shown to players.
   * A background loop automatically cleans up expired rows in the database every 1 hour, ensuring your SQL tables never get bloated.
@@ -63,6 +64,29 @@ Ensure you have the following resources installed and started *before* `lcky-con
 
 ---
 
+### UI Development (Vue 3 + Vite)
+
+The NUI source lives in `web/` and is shipped **pre-built** in `web/dist/`, which `fxmanifest.lua` loads (`ui_page 'web/dist/index.html'`). The server therefore needs no Node.js.
+
+```sh
+cd web
+npm install
+npm run dev     # local development with hot reload
+npm run build   # writes web/dist — run this before shipping a change
+```
+
+Project layout:
+
+* `src/state/board.js` — reactive store, NUI actions, formatting and validation
+* `src/composables/` — `useNui` (callbacks + messages) and `useToast` (notifications)
+* `src/components/Ui*.vue` — shared primitives (button, field, select, modal, toast, empty, skeleton, icon)
+* `src/components/Job*.vue`, `RailEntry.vue` — panel screens
+* `src/styles/ui.css` — design tokens and component styles
+
+When editing the UI, keep `base: './'` in `vite.config.js` (FiveM resolves built assets relatively) and keep `html`/`body` transparent, otherwise the game view gets covered. The panel is unmounted with `v-if` when it closes, so the client releases the DOM and timers.
+
+---
+
 ## ⚙️ Configuration Options
 
 ### Adding / Moving the NPC
@@ -86,10 +110,11 @@ Everything is 100% translatable. Open `locales/en.json` and change the text to m
 ## 🚀 How It Works In-Game
 
 1. **Locate the NPC**: Players go to the Job Center coordinates and use their "Target" key on the NPC.
-2. **Main Menu**: They will be greeted with three options:
-   * **Create Job Posting**: Opens a form to fill out Business Name, Job Title, Salary, Contact Number, Description, and Duration.
-   * **View Job Postings**: Opens a list of all active jobs on the server. Clicking one reveals all details. Players can click the "Contact" button to instantly copy the phone number to their clipboard.
-   * **My Postings**: Shows jobs created by the player. Here, they can **Update** the details or **Delete** the posting.
+2. **Job Center Panel**: A single panel opens with three areas:
+   * **Create Job Posting**: Opens a form to fill out Business Name, Job Title, Salary, Salary Type, Contact Number, Description, and Duration.
+   * **View Job Postings**: Shows all active jobs as clickable cards (title, business, pay, description preview, created time, time left) with search and salary-type filters. Clicking a card opens the detail popup; the contact number stays hidden until "Reveal number" is clicked.
+   * **My Postings**: Shows the player's own jobs. The detail popup of an own posting has **Update Details** and **Delete Posting** actions.
+3. **Closing**: `ESC` or clicking outside the panel returns the cursor to the game. `ESC` closes one layer at a time: first an open popup, then the panel.
 
 ---
 

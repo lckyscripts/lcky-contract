@@ -7,8 +7,11 @@ author 'LuckyScripts'
 
 lua54 'yes'
 
+ui_page 'web/dist/index.html'
+
 files {
-    'locales/*.json'
+    'locales/*.json',
+    'web/dist/**/*'
 }
 
 shared_scripts {
@@ -37,5 +40,6 @@ escrow_ignore {
     'shared/*.lua',
     'shared/**/*.lua',
     'shared/**/**/*.lua',
-    'server/*.lua'
+    'server/*.lua',
+    'web/**'
 }
