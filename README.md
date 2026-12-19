@@ -6,6 +6,18 @@ Designed to enhance Roleplay (RP) by allowing any player to post job listings, t
 
 ---
 
+## 🖼️ Preview
+
+**View Job Postings** — compact card grid with search, salary-type filters, created time and time left.
+
+![View Job Postings](job_postings.png)
+
+**Job Details** — popup with pay, poster, created time, expiry and a contact number that stays hidden until it is revealed.
+
+![Job Details](contract_details.png)
+
+---
+
 ## 🌟 Features
 
 * **Framework Agnostic:** Seamlessly supports `qbx_core`, `qb-core`, and `es_extended` via an easily expandable Bridge system.
