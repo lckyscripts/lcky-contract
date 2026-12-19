@@ -39,7 +39,16 @@ export function formatDateTime(value) {
 
 function parseDate(value) {
     if (!value) return null;
-    const date = new Date(String(value).replace(' ', 'T'));
+
+    // The server may send epoch seconds or milliseconds as a number or a numeric string.
+    const raw = String(value).trim();
+    if (/^\d+$/.test(raw)) {
+        const num = Number(raw);
+        const epoch = new Date(Math.abs(num) < 1e11 ? num * 1000 : num);
+        return Number.isNaN(epoch.getTime()) ? null : epoch;
+    }
+
+    const date = new Date(raw.replace(' ', 'T'));
     return Number.isNaN(date.getTime()) ? null : date;
 }
 
